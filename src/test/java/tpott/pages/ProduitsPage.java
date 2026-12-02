@@ -35,6 +35,9 @@ public class ProduitsPage extends BasePage {
 
     @FindBy(how = How.ID, using = "totalPrice")
     private WebElement affichageTotal;
+    
+    @FindBy(how = How.ID, using = "nb")
+	private WebElement msgResultat;
 
     /** Une ligne produit. */
     public record Product(String id, String name, String price, String popular, WebElement checkbox) {
@@ -107,4 +110,9 @@ public class ProduitsPage extends BasePage {
         String text = recupereLeTexteTotal();
         return Double.parseDouble(text.substring(text.lastIndexOf(':') + 1).trim());
     }
+
+	public String recupererMsgResultat() {
+
+		return msgResultat.getText();
+	}
 }

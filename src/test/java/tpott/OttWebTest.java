@@ -53,7 +53,7 @@ class OttWebTest {
         home.ouvrir();
         ItemPage resultat = home.rechercher("jupe");
         String msg = resultat.recupereMesssageVide();
-        assertEquals("No results found.",msg);    
+        assertEquals("Pas de resultat.",msg);    
     }
     @Test
     @DisplayName("recherche jeans")
@@ -63,6 +63,16 @@ class OttWebTest {
         int nb = resultat.nbResultats();
         assertEquals(2,nb);
         assertTrue(resultat.verifierNom("Jeans"));
+  
+    }
+    @Test
+    @DisplayName("recherche jeans, vérification msg")
+    void rechercheJeansMsg() {
+        home.ouvrir();
+        ItemPage resultat = home.rechercher("Jeans");
+        
+        assertEquals("Nombre de resultats: 2 items",resultat.recupererMessageResultat());
+       
   
     }
 
@@ -82,6 +92,13 @@ class OttWebTest {
         home.ouvrir();
         ProduitsPage produitsPage = home.ouvrirProduits();
         assertEquals(5, produitsPage.recupereLeNombreDeProduits(), "La liste doit contenir 5 produits");
+    }
+    @Test
+    @DisplayName("Vérifier qu'il y a 5 produits")
+    void listeProduits5produitsMsg() {
+        home.ouvrir();
+        ProduitsPage produitsPage = home.ouvrirProduits();
+        assertEquals("Nombre de resultats: 5 items", produitsPage.recupererMsgResultat(), "La liste doit contenir 5 produits");
     }
     @Test
     @DisplayName("Choisir 2 produits et faire la somme")

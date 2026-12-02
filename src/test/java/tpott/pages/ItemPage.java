@@ -27,6 +27,9 @@ public class ItemPage extends BasePage {
     /** Ligne affichée quand aucun résultat (colspan=4). */
     @FindBy(how = How.XPATH, using = "//table[@id='table']//td[@colspan='4']")
     private WebElement rienTrouve;
+    
+    @FindBy(how = How.ID, using = "nb")
+	private WebElement msgResultat;
 
     /** Une ligne de résultat. */
     public record ProductRow(String id, String name, String price, String popular) {
@@ -89,4 +92,9 @@ public class ItemPage extends BasePage {
     public String recupereMesssageVide() {
         return rienTrouve.getText().trim();
     }
+
+	public String recupererMessageResultat() {
+		// TODO Auto-generated method stub
+		return msgResultat.getText();
+	}
 }
