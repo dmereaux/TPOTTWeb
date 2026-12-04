@@ -24,12 +24,6 @@ public class ItemPage extends BasePage {
     @FindBy(how = How.XPATH, using = "//*[@id='table']/tbody/tr/td[2]")
     private List<WebElement> noms;
 
-    /** Ligne affichée quand aucun résultat (colspan=4). */
-    @FindBy(how = How.XPATH, using = "//table[@id='table']//td[@colspan='4']")
-    private WebElement rienTrouve;
-    
-    @FindBy(how = How.ID, using = "nb")
-	private WebElement msgResultat;
 
     /** Une ligne de résultat. */
     public record ProductRow(String id, String name, String price, String popular) {
@@ -55,8 +49,6 @@ public class ItemPage extends BasePage {
     }
 
     public boolean estChargee() {
-        // le titre "Résultat" est renvoyé avec un encodage altéré par la servlet :
-        // on se fie donc à la présence de la table de résultats
         return !lignes.isEmpty();
     }
 
@@ -88,13 +80,4 @@ public class ItemPage extends BasePage {
                 .orElse(null);
     }
 
-
-    public String recupereMesssageVide() {
-        return rienTrouve.getText().trim();
-    }
-
-	public String recupererMessageResultat() {
-		// TODO Auto-generated method stub
-		return msgResultat.getText();
-	}
 }
